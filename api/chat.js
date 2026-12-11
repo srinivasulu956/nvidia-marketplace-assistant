@@ -29,6 +29,7 @@ function errorFor(error) {
     const badKey = error.status === 401 || error.status === 403 || /API_KEY_INVALID|API key not valid/i.test(error.message);
     if (badKey) return [502, "The AI service rejected the API key. Check GEMINI_API_KEY."];
     if (error.status === 429) return [429, "The AI is busy (free plan limit). Please wait a minute and try again."];
+    if (error.status === 503) return [503, "Google's free AI models are busy right now (high demand). Please wait a minute and try again."];
     if (error.status === 413) return [502, "The question was too long for the AI. Please shorten it."];
   }
   if (error?.name === "TimeoutError") return [504, "The AI took too long to answer. Please try again."];
