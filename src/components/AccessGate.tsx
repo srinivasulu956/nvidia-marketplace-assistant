@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { ApiError, checkAccess, type AssistantMode } from "../lib/api";
+import { DemoNotice } from "./DemoNotice";
 import { LogoMark } from "./LogoMark";
 
 type AccessGateProps = {
@@ -62,6 +63,7 @@ export function AccessGate({ initialError = null, onUnlocked }: AccessGateProps)
         <button className="button button--primary button--block" type="submit" disabled={checking}>
           {checking ? "Checking…" : "Open the assistant"}
         </button>
+        <DemoNotice compact />
         <p className="gate__note">Demo built for a Rapidflare take-home exercise. Not affiliated with NVIDIA.</p>
       </form>
     </main>

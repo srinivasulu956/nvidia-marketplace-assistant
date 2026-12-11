@@ -1,5 +1,6 @@
 import catalogStats from "../data/catalogStats.json";
 import { EXAMPLE_QUESTIONS } from "../data/examples";
+import { DemoNotice } from "./DemoNotice";
 
 type SidebarProps = {
   disabled: boolean;
@@ -48,6 +49,8 @@ export function Sidebar({ disabled, onAsk }: SidebarProps) {
           ))}
         </ul>
       </section>
+
+      <DemoNotice compact />
 
       <p className="sidebar__note">Demo for a Rapidflare take-home exercise. Not affiliated with NVIDIA.</p>
     </aside>

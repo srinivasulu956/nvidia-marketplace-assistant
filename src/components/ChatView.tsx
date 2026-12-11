@@ -1,8 +1,10 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { SLOW_ANSWER_HINT_MS, SLOW_ANSWER_TEXT } from "../data/demoNotice";
 import { EXAMPLE_QUESTIONS } from "../data/examples";
 import { useChat } from "../hooks/useChat";
 import type { AssistantMode } from "../lib/api";
 import { Composer } from "./Composer";
+import { DemoNotice } from "./DemoNotice";
 import { LogoMark } from "./LogoMark";
 import { MessageBubble } from "./MessageBubble";
 import { Sidebar } from "./Sidebar";
@@ -29,10 +31,20 @@ export function ChatView({ accessCode, mode, onModeChange, onLock }: ChatViewPro
     onUnauthorized: () => onLock("Your access code is no longer valid. Please enter it again."),
   });
   const endRef = useRef<HTMLDivElement>(null);
+  const [isSlow, setIsSlow] = useState(false);
+
+  useEffect(() => {
+    if (!isAnswering) {
+      setIsSlow(false);
+      return;
+    }
+    const timer = setTimeout(() => setIsSlow(true), SLOW_ANSWER_HINT_MS);
+    return () => clearTimeout(timer);
+  }, [isAnswering]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [messages.length, isAnswering, error]);
+  }, [messages.length, isAnswering, isSlow, error]);
 
   const isEmpty = messages.length === 0;
 
@@ -81,6 +93,7 @@ export function ChatView({ accessCode, mode, onModeChange, onLock }: ChatViewPro
                     </div>
                   ))}
                 </div>
+                <DemoNotice />
                 <div className="starters">
                   {EXAMPLE_QUESTIONS.slice(0, STARTER_COUNT).map((example) => (
                     <button key={example.question} type="button" className="chip" onClick={() => send(example.question)}>
@@ -105,7 +118,11 @@ export function ChatView({ accessCode, mode, onModeChange, onLock }: ChatViewPro
                         <span />
                         <span />
                       </span>
-                      <span className="visually-hidden">The assistant is checking the catalog…</span>
+                      {isSlow ? (
+                        <span className="typing__note">{SLOW_ANSWER_TEXT}</span>
+                      ) : (
+                        <span className="visually-hidden">The assistant is checking the catalog…</span>
+                      )}
                     </div>
                   </div>
                 )}

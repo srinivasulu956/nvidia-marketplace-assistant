@@ -546,7 +546,55 @@ textarea {
 }
 
 .bubble--typing {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.typing__note {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Demo notice */
+.demo-notice {
+  margin: 0 0 24px;
+  padding: 14px 16px;
+  border: 1px solid #f0c36d;
+  border-radius: 12px;
+  background: #fff8e8;
+  color: #6b4a00;
+  text-align: left;
+  font-size: 13px;
+}
+
+.demo-notice__title {
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.demo-notice__list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.demo-notice__list li + li {
+  margin-top: 4px;
+}
+
+.demo-notice--compact {
+  margin: 20px 0 0;
+  align-self: stretch;
+  font-size: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .demo-notice {
+    border-color: #6b5020;
+    background: #2a2210;
+    color: #f2d28b;
+  }
 }
 
 .bubble__actions {
