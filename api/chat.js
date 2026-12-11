@@ -41,8 +41,11 @@ export default async function handler(req, res) {
   }
 
   const { accessCode, messages, ping } = req.body ?? {};
-  const expectedCode = process.env.DEMO_ACCESS_CODE;
-  if (expectedCode && accessCode !== expectedCode) {
+  const expectedCode = process.env.DEMO_ACCESS_CODE?.trim();
+  if (!expectedCode) {
+    return res.status(503).json({ error: "The assistant is not set up yet (no access code configured)." });
+  }
+  if (accessCode !== expectedCode) {
     return res.status(401).json({ error: "Wrong access code." });
   }
 

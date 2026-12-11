@@ -29,6 +29,9 @@ const question = [{ role: "user", content: "What is the memory of the Jetson Nan
 const checks = [];
 const expect = (name, condition) => checks.push([name, Boolean(condition)]);
 
+delete process.env.DEMO_ACCESS_CODE;
+expect("no access code configured gives 503", (await call("POST", { accessCode: "", ping: true })).status === 503);
+
 process.env.DEMO_ACCESS_CODE = "test-code";
 process.env.GROQ_API_KEY = "dummy-key";
 

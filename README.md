@@ -39,7 +39,7 @@ npm run dev
 | Name | Purpose |
 |---|---|
 | `GROQ_API_KEY` | Groq API key. `dummy-…` = demo mode |
-| `DEMO_ACCESS_CODE` | Code visitors must enter |
+| `DEMO_ACCESS_CODE` | Code visitors must enter. Required: without it the API refuses every request |
 | `GROQ_MODEL` | Optional; default `llama-3.3-70b-versatile` |
 
 ## Limits
