@@ -33,7 +33,7 @@ delete process.env.DEMO_ACCESS_CODE;
 expect("no access code configured gives 503", (await call("POST", { accessCode: "", ping: true })).status === 503);
 
 process.env.DEMO_ACCESS_CODE = "test-code";
-process.env.GROQ_API_KEY = "dummy-key";
+process.env.GEMINI_API_KEY = "dummy-key";
 
 expect("GET is rejected with 405", (await call("GET")).status === 405);
 expect("wrong access code gives 401", (await call("POST", { accessCode: "nope", messages: question })).status === 401);

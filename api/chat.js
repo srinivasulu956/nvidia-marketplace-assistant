@@ -1,4 +1,4 @@
-import { askGroq, GroqError } from "../lib/groq.js";
+import { askGemini, GeminiError } from "../lib/gemini.js";
 import { SYSTEM_PROMPT } from "../lib/prompt.js";
 
 const MAX_QUESTION_LENGTH = 1500;
@@ -7,7 +7,7 @@ const DUMMY_KEY_PREFIX = "dummy";
 
 const DEMO_ANSWER = `**Demo mode — the AI is not connected yet.**
 
-The app, the access code and the catalog are all working. Once a real Groq API key is set in the hosting settings, this answer will come from the AI, using the 20-product catalog with datasheet page citations.`;
+The app, the access code and the catalog are all working. Once a real Gemini API key is set in the hosting settings, this answer will come from the AI, using the 20-product catalog with datasheet page citations.`;
 
 function isDemoMode(apiKey) {
   return !apiKey || apiKey.toLowerCase().startsWith(DUMMY_KEY_PREFIX);
@@ -25,8 +25,9 @@ function validMessages(messages) {
 }
 
 function errorFor(error) {
-  if (error instanceof GroqError) {
-    if (error.status === 401 || error.status === 403) return [502, "The AI service rejected the API key. Check GROQ_API_KEY."];
+  if (error instanceof GeminiError) {
+    const badKey = error.status === 401 || error.status === 403 || /API_KEY_INVALID|API key not valid/i.test(error.message);
+    if (badKey) return [502, "The AI service rejected the API key. Check GEMINI_API_KEY."];
     if (error.status === 429) return [429, "The AI is busy (free plan limit). Please wait a minute and try again."];
     if (error.status === 413) return [502, "The question was too long for the AI. Please shorten it."];
   }
@@ -49,7 +50,7 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: "Wrong access code." });
   }
 
-  const apiKey = process.env.GROQ_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
   const mode = isDemoMode(apiKey) ? "demo" : "live";
   if (ping) return res.status(200).json({ ok: true, mode });
 
@@ -61,9 +62,9 @@ export default async function handler(req, res) {
   if (mode === "demo") return res.status(200).json({ answer: DEMO_ANSWER, mode });
 
   try {
-    const answer = await askGroq({
+    const answer = await askGemini({
       apiKey,
-      model: process.env.GROQ_MODEL,
+      model: process.env.GEMINI_MODEL?.trim(),
       messages: [{ role: "system", content: SYSTEM_PROMPT }, ...history],
     });
     return res.status(200).json({ answer, mode });
